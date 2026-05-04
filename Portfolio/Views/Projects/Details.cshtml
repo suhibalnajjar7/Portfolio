@@ -1,0 +1,25 @@
+﻿@model Portfolio.Models.Project
+
+<h2>@Model.Title</h2>
+
+<p>@Model.Description</p>
+<h2>@Model.Title - Gallery</h2>
+
+<!-- زر إضافة صورة -->
+<a asp-action="AddImage" asp-route-id="@Model.Id" class="btn btn-success">
+    Add Image
+</a>
+
+<div class="row mt-4">
+    @foreach (var img in Model.Images)
+    {
+        <div class="col-md-4 mb-3">
+            <img src="@img.ImageUrl" class="img-fluid" />
+
+            <form asp-action="DeleteImage" method="post">
+                <input type="hidden" name="id" value="@img.Id" />
+                <button class="btn btn-danger btn-sm mt-2">Delete</button>
+            </form>
+        </div>
+    }
+</div>

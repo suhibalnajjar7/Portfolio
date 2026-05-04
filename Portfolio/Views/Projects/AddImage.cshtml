@@ -1,0 +1,11 @@
+﻿<form asp-action="AddImage" method="post" enctype="multipart/form-data">
+
+    <input type="hidden" name="projectId" value="@ViewBag.ProjectId" />
+
+    <input type="file" name="image" class="form-control" />
+
+    <button type="submit" class="btn btn-primary mt-2">
+        Upload
+    </button>
+
+</form>

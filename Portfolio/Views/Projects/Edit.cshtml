@@ -1,0 +1,39 @@
+﻿@model Portfolio.Models.Project
+
+<h2>Edit Project</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-2">
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-2">
+        <input asp-for="Category" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <input asp-for="GitHubUrl" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <input asp-for="LiveDemoUrl" class="form-control" />
+
+    </div>
+
+    <div class="mb-2">
+        <img src="@Model.ImageUrl" width="150" />
+    </div>
+
+    <div class="mb-2">
+        <input type="file" asp-for="ImageFile" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
